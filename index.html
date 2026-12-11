@@ -34,7 +34,9 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdr
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 header .logo{height:22px;width:auto}
 header .lb{display:none}
-header.solid{background:rgba(10,11,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.solid{background:rgba(242,241,238,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.solid .lw{display:none}header.solid .lb{display:block}
+header.solid .menu-btn{color:var(--ink)}
 .menu-btn{background:none;border:0;color:var(--white);font:400 16px 'IBM Plex Sans KR';cursor:pointer;min-height:44px;padding:0 4px;display:flex;align-items:center;gap:10px}
 .menu-btn i{display:grid;gap:5px}.menu-btn i b{display:block;width:20px;height:1px;background:currentColor}
 .overlay{position:fixed;inset:0;z-index:60;background:var(--black);color:var(--white);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
