@@ -124,7 +124,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .person{cursor:default}
 .ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#1a1a19}
-.ph img.p{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.ph img.p{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .ph .ini{width:100%;height:100%;display:grid;place-items:center;font:400 clamp(48px,6vw,88px)/1 'Oswald';color:#3a3936;letter-spacing:.02em}
 .ov{position:absolute;inset:auto 0 0;padding:18px;background:linear-gradient(transparent,rgba(10,11,10,.94) 22%);color:var(--white);transform:translateY(102%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .ov ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.5;color:#dcdad3}
@@ -262,6 +262,8 @@ footer{padding-top:0}
 header.solid .hlang{border-color:var(--line)}
 header.solid .hlang button{color:var(--mute)}
 header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.hmsg .tagline{margin-bottom:34px}
+.grc-title{margin:0 0 clamp(40px,5vw,72px);max-width:22em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -271,7 +273,7 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
   <div class="wrap">
     <a href="#top" aria-label="grc LAB 홈"><img class="logo lw" src="logo-white.svg" alt="grc LAB"><img class="logo lb" src="logo-black.svg" alt=""></a>
     <div class="hright"><nav class="gnav" aria-label="주요 메뉴">
-      <a href="#why">Why GRC Lab</a><a href="#process">Acceleration Process</a><a href="#team">Team</a><a class="cta-link" href="#contact">투자 제안 보내기</a>
+      <a href="#why">About</a><a href="#process">Process</a><a href="#team">Team</a><a class="cta-link" href="#contact">투자 제안 보내기</a>
     </nav>
     <div class="lang hlang" role="group" aria-label="언어"><button id="lkKo" aria-pressed="true">국문</button><button id="lkEn" aria-pressed="false">EN</button></div>
     <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <i><b></b><b></b></i></button></div>
@@ -284,8 +286,8 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
     <button class="menu-btn" id="closeMenu">Close <span aria-hidden="true" style="font-size:22px;line-height:1">×</span></button>
   </div>
   <nav class="wrap">
-    <a href="#why">Why GRC Lab</a>
-    <a href="#process">Acceleration Process</a>
+    <a href="#why">About</a>
+    <a href="#process">Process</a>
     <a href="#team">Team</a>
     <a href="#contact">투자 제안 보내기</a>
   </nav>
@@ -298,7 +300,6 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
   <div class="wrap hero-foot">
     <div class="hmsg">
       <h1 class="tagline">The <span id="typed">starting point</span><span class="cursor"></span><br>that changes the world.</h1>
-      <p class="hsub">투자로 끝나지 않습니다.<br>거버넌스·리스크·컴플라이언스를 처음부터 함께 설계해 무너지지 않는 기업을 만듭니다.</p>
       <a class="pill solid" href="#contact">투자 제안서 보내기 →</a>
     </div>
     <a class="down" href="#grc" aria-label="아래로"><svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 0v32M1 22l10 10 10-10"/></svg></a>
@@ -307,7 +308,7 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
 
 <section class="band" id="grc">
   <div class="wrap">
-    <h2 class="sr">Growth · Rise · Catalyst</h2>
+    <h2 class="big grc-title">투자로 끝나지 않습니다.<br>거버넌스·리스크·컴플라이언스를 처음부터 함께 설계해 무너지지 않는 기업을 만듭니다.</h2>
     <div class="cards">
         <article class="card"><p class="w">Growth</p><p>교육·보육 임팩트 테마의 초기창업기업을 발굴하고 성장 궤도에 올립니다.</p></article>
         <article class="card"><p class="w">Rise</p><p>24주 집중 보육과 시드 투자로 PMF 검증부터 투자유치까지 함께 올라섭니다.</p></article>
@@ -385,7 +386,7 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
 {
 const team=[
  {g:'Leadership',lead:1,m:[
-  {n:'김선영',r:'Founder & CEO',img:'team-kim-sunyoung.png',e:['경제학 석사. 고려대학교 경영대학원','Partner. 싱가폴 거래소 (Catalyst market)']},
+  {n:'김선영',r:'Founder & CEO',img:'team-kim-sunyoung.jpg',e:['경제학 석사. 고려대학교 경영대학원','Partner. 싱가폴 거래소 (Catalyst market)']},
   {n:'최준우',r:'Founder & CEO',img:'team-image1.jpg',x:['변호사','대한변호사협회 ESG 특별위원회 위원','Ashurst Korea JV','현대모비스']},
   {n:'정만중',r:'CSO',img:'team-image2.jpg',e:['공학학사. 한양대학교 기계공학부','지식재산학사. 특허청 국제지식재산연수원','특허법인(유한) 해담 대표변리사'],x:['변리사','팁스 R&D 연구개발과제평가위원','한국연구재단 평가위원']}]},
  {g:'심사역',m:[
