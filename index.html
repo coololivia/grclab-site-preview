@@ -290,6 +290,10 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
 .stage video{transform:translateY(-12svh)}
 .hero-foot{padding-top:calc(84px + 12svh)}
 @media (max-width:600px){.stage video{transform:translateY(-8svh)}.hero-foot{padding-top:calc(84px + 10svh)}}
+.steps button{position:relative;overflow:hidden}
+.steps.auto button[aria-selected=true]::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--black);transform-origin:left;transform:scaleX(0);animation:pfill 6s linear forwards}
+.steps.auto.paused button[aria-selected=true]::after{animation-play-state:paused}
+@keyframes pfill{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -647,7 +651,18 @@ const renderP=()=>{const d=PROCESS[lang];
   $('pSteps').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=+b.dataset.i;renderP()}));
   if(mq.matches)$('pSteps').querySelector('[aria-selected=true]').after($('pDetail'));
 };
-mq.addEventListener('change',renderP);
+mq.addEventListener('change',()=>{renderP();setAuto()});
+// auto-advance (desktop only): the active card's bar fills, then the next step opens
+const ps=$('pSteps'),pSec=$('process'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let inView=false,hovering=false;
+const setAuto=()=>{ps.classList.toggle('auto',!mq.matches&&!still.matches);ps.classList.toggle('paused',!inView||hovering)};
+ps.addEventListener('animationend',e=>{if(!ps.classList.contains('auto'))return;active=(active+1)%PROCESS[lang].steps.length;renderP()});
+pSec.addEventListener('pointerenter',()=>{hovering=true;setAuto()});
+pSec.addEventListener('pointerleave',()=>{hovering=false;setAuto()});
+pSec.addEventListener('focusin',()=>{hovering=true;setAuto()});
+pSec.addEventListener('focusout',()=>{hovering=false;setAuto()});
+new IntersectionObserver(([en])=>{inView=en.isIntersecting;setAuto()},{threshold:.35}).observe(pSec);
+setAuto();
 renderP();
 const partners=[['partner-snip.gif','성남산업진흥원',1],['partner-eulji.png','을지대학교 보건복지대학원',1],['partner-bnz.png','BNZ PARTNERS',.92],['','(주)트랜드코리아',1],['partner-wia.png','현대위아',.76],['partner-inje.svg','강원도 인제군',1],['partner-pohang.svg','경남 포항시',.96],['partner-cambrian.png','캄브리안벤처스',2.3]];
 document.getElementById('plogos').innerHTML=partners.map(([s,t,k])=>`<div class="plogo"><span class="m">${s?`<img src="${s}" alt="${esc(t)}" loading="lazy" style="--k:${k}">`:`<span class="word">${esc(t)}</span>`}</span>${s?`<span class="t">${esc(t)}</span>`:''}</div>`).join('');
