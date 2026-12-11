@@ -287,6 +287,9 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
   .steps .sn{min-width:3.2em}
   .steps .pdetail{margin:6px 0 14px;padding:18px 4px 6px;border-top:0;grid-template-columns:minmax(0,1fr);gap:22px}
 }
+.stage video{transform:translateY(-12svh)}
+.hero-foot{padding-top:calc(84px + 12svh)}
+@media (max-width:600px){.stage video{transform:translateY(-8svh)}.hero-foot{padding-top:calc(84px + 10svh)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
