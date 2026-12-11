@@ -279,6 +279,14 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
   .people.lead{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .people .ov{padding:12px}.people .ov ul{font-size:12px}
 }
+@media (max-width:900px){
+  .steps{display:flex;flex-direction:column;overflow:visible;scroll-snap-type:none;gap:8px}
+  .steps button{flex:none;width:100%;flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:4px;padding:16px 18px}
+  .steps button b{flex:1 1 auto}
+  .steps .se{flex-basis:100%;padding-left:calc(3.2em + 12px)}
+  .steps .sn{min-width:3.2em}
+  .steps .pdetail{margin:6px 0 14px;padding:18px 4px 6px;border-top:0;grid-template-columns:minmax(0,1fr);gap:22px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -627,14 +635,18 @@ const PROCESS = {
 let lang='ko',active=0;
 const $=id=>document.getElementById(id);
 const nl=t=>esc(t).replace(/\n/g,'<br>');
+const mq=matchMedia('(max-width:900px)');
 const renderP=()=>{const d=PROCESS[lang];
+  if($('pDetail').parentNode===$('pSteps'))$('pSteps').after($('pDetail'));
   $('pAxis').textContent=d.axis;
   $('lkKo').setAttribute('aria-pressed',lang==='ko');$('lkEn').setAttribute('aria-pressed',lang==='en');
   $('pSteps').innerHTML=d.steps.map((st,i)=>`<button role="tab" aria-selected="${i===active}" data-i="${i}"><span class="sn">${esc(st.no)}</span><b>${esc(st.title)}</b>${lang==='ko'?`<span class="se">${esc(st.en)}</span>`:''}</button>`).join('');
   const st=d.steps[active];
   $('pDetail').innerHTML=`<div><h3>${esc(d.whatLabel)}</h3><ul>${li(st.what)}</ul></div><div><h3>${esc(d.howLabel)}</h3><ul>${li(st.how)}</ul></div><div><h3>${esc(d.grcLabel)}</h3><dl>${st.grc.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl></div>`;
   $('pSteps').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=+b.dataset.i;renderP()}));
+  if(mq.matches)$('pSteps').querySelector('[aria-selected=true]').after($('pDetail'));
 };
+mq.addEventListener('change',renderP);
 $('lkKo').addEventListener('click',()=>{lang='ko';renderP()});
 $('lkEn').addEventListener('click',()=>{lang='en';renderP()});
 renderP();
