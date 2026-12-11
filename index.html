@@ -264,6 +264,21 @@ header.solid .hlang button{color:var(--mute)}
 header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .hmsg .tagline{margin-bottom:34px}
 .grc-title{margin:0 0 clamp(40px,5vw,72px);max-width:22em}
+.overlay>.wrap{width:100%}
+.overlay nav a{padding-block:3px}
+.overlay nav a.ov-cta{margin-top:28px;font-size:18px;line-height:1;padding:14px 24px;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:var(--white)}
+.overlay nav a.ov-cta:hover{background:var(--white);color:var(--black);transform:none}
+.plogo .m{height:64px}
+.plogo .m img{height:calc(40px * var(--k,1));max-height:64px;max-width:min(150px,100%);width:auto;object-fit:contain;transform:none}
+.hlang button{position:relative}
+.hlang button::after{content:"";position:absolute;inset:-7px -2px}
+.cinfo a{display:inline-block;padding-block:10px;margin-block:-10px}
+@media (max-width:600px){
+  .hmsg::before{inset:-70% -30%;background:radial-gradient(ellipse at center,rgba(10,11,10,.97) 0%,rgba(10,11,10,.92) 50%,transparent 80%)}
+  .grc-title{font-size:24px}
+  .people.lead{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .people .ov{padding:12px}.people .ov ul{font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -289,7 +304,7 @@ header.solid .hlang button[aria-pressed=true]{background:var(--ink);color:var(--
     <a href="#grc">About</a>
     <a href="#process">Process</a>
     <a href="#team">Team</a>
-    <a href="#contact">투자 제안 보내기</a>
+    <a class="ov-cta" href="#contact">투자 제안 보내기 →</a>
   </nav>
 </div>
 
@@ -624,7 +639,7 @@ $('lkKo').addEventListener('click',()=>{lang='ko';renderP()});
 $('lkEn').addEventListener('click',()=>{lang='en';renderP()});
 renderP();
 const partners=[['partner-snip.gif','성남산업진흥원',1],['partner-eulji.png','을지대학교 보건복지대학원',1],['partner-bnz.png','BNZ PARTNERS',.92],['','(주)트랜드코리아',1],['partner-wia.png','현대위아',.76],['partner-inje.svg','강원도 인제군',1],['partner-pohang.svg','경남 포항시',.96],['partner-cambrian.png','캄브리안벤처스',2.3]];
-document.getElementById('plogos').innerHTML=partners.map(([s,t,k])=>`<div class="plogo"><span class="m">${s?`<img src="${s}" alt="${esc(t)}" loading="lazy" style="transform:scale(${k})">`:`<span class="word">${esc(t)}</span>`}</span>${s?`<span class="t">${esc(t)}</span>`:''}</div>`).join('');
+document.getElementById('plogos').innerHTML=partners.map(([s,t,k])=>`<div class="plogo"><span class="m">${s?`<img src="${s}" alt="${esc(t)}" loading="lazy" style="--k:${k}">`:`<span class="word">${esc(t)}</span>`}</span>${s?`<span class="t">${esc(t)}</span>`:''}</div>`).join('');
 
 const hdr=document.getElementById('hdr'),hero=document.getElementById('top');
 const vids=[...document.querySelectorAll('video')];
